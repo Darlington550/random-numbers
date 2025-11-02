@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Random Numbers in JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f7ff;
+      padding: 20px;
+    }
+    h2 {
+      color: #0077cc;
+    }
+    .output {
+      border: 2px solid #0077cc;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 10px 15px;
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #005e9e;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="printNumbers()">Generate Random Numbers</button>
+
+  <div class="output" id="result"></div>
+
+  <script>
+    function printNumbers() {
+      let count = 1;      // Counter initialized
+      let message = "";   // Empty string to display results
+
+      while (count <= 10) {   // Print 10 random numbers
+        let randomNum = Math.random(); // Random decimal between 0–1
+        message += count + ". " + randomNum.toFixed(5) + "<br>";
+        count++;
+      }
+
+      document.getElementById("result").innerHTML = "<h3>Random Numbers:</h3>" + message;
+    }
+  </script>
+
+</body>
+</html>
